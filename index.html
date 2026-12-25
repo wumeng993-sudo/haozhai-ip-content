@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>豪宅操盘IP手册</title>
+<style>
+:root{--bg:#f5f2eb;--card:#fffdf8;--ink:#22302a;--mut:#6f7a72;--green:#1b3a2f;--green2:#2c5a47;--line:#e6e0d2;--warm:#a89a83;--gold:#c4ae80;--shadow:0 2px 10px rgba(27,58,47,.07),0 1px 3px rgba(27,58,47,.05)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(160deg,#21473a 0%,var(--green) 55%,#142c24 100%);color:#f5f2eb;padding:26px 20px 20px;text-align:center}
+header .seal{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:#f5f2eb;color:var(--green);border-radius:9px;font-family:"Noto Serif CJK SC","Noto Serif SC",serif;font-weight:700;font-size:26px;margin-bottom:12px}
+header h1{margin:0;font-size:23px;font-family:"Noto Serif CJK SC","Noto Serif SC",serif;letter-spacing:3px;font-weight:700}
+header .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 10px;color:var(--gold);font-size:10px}
+header .rule:before,header .rule:after{content:"";height:1px;width:64px;background:var(--gold);opacity:.75}
+header p{margin:0;font-size:13px;opacity:.88;letter-spacing:1px}
+header .ver{display:inline-block;margin-top:12px;border:1px solid rgba(196,174,128,.65);color:#e8dfc9;border-radius:20px;padding:2px 14px;font-size:12px;letter-spacing:1px}
+main{padding:16px 15px 10px;max-width:760px;margin:0 auto}
+.page{display:none}.page.on{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:18px;font-family:"Noto Serif CJK SC","Noto Serif SC",serif;color:var(--green);margin:22px 0 10px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:1px;line-height:1.45}
+h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin:11px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 7px;font-size:15.5px;color:var(--green);line-height:1.5}
+.small{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;background:#e9f0ea;color:var(--green2);border-radius:20px;padding:2px 11px;font-size:12px;margin:2px 5px 2px 0}
+.tag.warm{background:#f1ead9;color:#7a6a4d}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:#eef2ec;color:var(--green);white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.quote{font-family:"Noto Serif CJK SC","Noto Serif SC",serif;font-size:18px;color:var(--green);line-height:1.85;text-align:center;padding:6px 4px 2px}
+.btn{background:var(--green);color:#f5f2eb;border:0;border-radius:22px;padding:0 20px;min-height:44px;font-size:14px;margin:8px 6px 2px 0;cursor:pointer}
+.btn:active{background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--green2);border:1px solid #b9c8bc}
+.btn.ghost.on{background:var(--green);color:#f5f2eb;border-color:var(--green)}
+.btn.on{background:var(--green)}
+.script{white-space:pre-wrap;word-break:break-word}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:11px 2px;border-bottom:1px dashed var(--line);min-height:44px}
+.chk:last-of-type{border-bottom:0}
+.chk input{width:21px;height:21px;margin-top:2px;accent-color:var(--green2);flex:none}
+.topic{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);min-height:48px}
+.topic:last-child{border-bottom:0}
+.topic span{flex:1;word-break:break-word}
+.topic select{flex:none;font-size:13.5px;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);border-top:1px solid var(--line);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 14px rgba(27,58,47,.08)}
+nav button{flex:1;background:none;border:0;padding:8px 0 7px;font-size:12px;color:var(--mut);min-height:56px;cursor:pointer;position:relative}
+nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--green);font-weight:700}
+nav button.on:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+a{color:var(--green2);word-break:break-all}
+.warn{color:#8a5a2b}
+.upd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.upd .meta{font-size:13px;color:var(--mut);line-height:1.65}
+.upd .meta b{color:var(--green);font-size:14.5px}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
+@media (min-width:700px){main{padding:20px 22px}header h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+<div class="seal">住</div>
+<h1>豪宅操盘IP手册</h1>
+<div class="rule">◆</div>
+<p>让客户看得见生活，也看得清价值</p>
+<span class="ver" id="ver-pill">豪宅 + 普通住宅双线 · 内容版本 —</span>
+</header>
+<main>
+
+<section class="page on" id="p-home">
+<h2>联网更新</h2>
+<div class="card upd">
+<div class="meta"><b id="upd-ver">内容版本 —</b><br><span id="upd-last">打开应用会自动检查更新</span></div>
+<button class="btn" id="upd-btn">检查更新</button>
+</div>
+<h2>核心主张</h2>
+<div class="card"><div class="quote">让客户看得见生活，也看得清价值。</div>
+<p>用美学吸引关注，用实勘和产品判断建立信任，用专业服务承接真实需求。适用：常州、苏州及周边改善型住宅、低密别墅、品质豪宅与普通住宅。</p>
+<p class="small">双线分工：豪宅讲生活方式与产品判断；普通住宅讲总价、月供、通勤、户型实用与交易安全。</p></div>
+
+<h2>战略定位</h2>
+<div class="card"><h3>建议人设：豪宅产品观察者 / 地产营销操盘视角</h3>
+<p>不争论“豪宅应该是什么”，而是告诉客户该用什么方法判断一套房子是否适合自己。把定位、产品逻辑、客群研究和案场经验，转译为普通人听得懂的判断。实际经纪服务由具有相应条件的责任主体提供；若尚未从事，不自称经纪人或预设可承接交易。</p>
+<div class="tw"><table>
+<tr><th>维度</th><th>常规房产内容</th><th>所建议的IP</th></tr>
+<tr><td>内容中心</td><td>房源、价格、卖点</td><td>客户决策问题、生活场景、利弊</td></tr>
+<tr><td>价值证明</td><td>形容词、稀缺叙事</td><td>实勘、平面图、可核数据、真实取舍</td></tr>
+<tr><td>人设</td><td>推介者</td><td>有判断、能说明理由的产品观察者</td></tr>
+<tr><td>交流</td><td>追着客户问预算</td><td>提供清单，协助澄清需求</td></tr>
+<tr><td>结果</td><td>泛流量或单条曝光</td><td>可追踪的深度咨询与有效到访</td></tr>
+</table></div></div>
+
+<h2>人格三原则</h2>
+<div class="card"><ul>
+<li>讲审美，但不故作深沉</li>
+<li>讲专业，但不用黑话压人</li>
+<li>有销售目标，但不掩盖缺点</li>
+</ul></div>
+
+<h2>客群（先分需求，不简单用财富划分）</h2>
+<div class="card"><h3>豪宅线</h3><ul>
+<li><b>居住改善家庭</b>：动线、采光、孩子和老人生活隐私；用日常可见的空间体验证明。</li>
+<li><b>多代同住家庭</b>：首层可用空间、电梯或楼梯距离、无障碍与照护便利；不凭想象判断。</li>
+<li><b>品质与长期持有</b>：社区维护、产品可替代性、出入口、公区与物业；讲持有成本与不确定性，不保证升值。</li>
+<li><b>时间敏感决策者</b>：迅速知道适不适合、要放弃什么；用平面动线、同口径比较、交付状态与实勘条件降低沟通成本。</li>
+</ul></div>
+<div class="card"><h3>普通住宅线</h3><ul>
+<li><b>首置刚需</b>：总价与月供承受力、通勤、交付确定性。</li>
+<li><b>婚房家庭</b>：户型实用、收纳、未来三五年的空间弹性。</li>
+<li><b>学区家庭</b>：以官方当年规则核验，不保证入学。</li>
+<li><b>置换改善</b>：卖旧买新的节奏、总价差与持有成本。</li>
+<li><b>养老自住</b>：楼层与电梯、就医与买菜动线、安静与安全。</li>
+</ul></div>
+
+<h2>账号名候选（未定名）</h2>
+<div class="card">
+<span class="tag">住见常州｜豪宅观察</span><span class="tag">一席住境</span><span class="tag">住有章法</span>
+<p class="small">简介示例：常州·苏州改善住宅观察｜从空间、板块到居住决策｜实勘与专业判断。签名使用真实身份或经授权的机构名称。</p></div>
+<p class="small">本手册示例均为示范，不指向真实在售房源；价格、尺寸、权属、委托等全部需实际核验。避免复制参考账号名称、人物、联系方式或特有口头禅。</p>
+</section>
+
+<section class="page" id="p-lux">
+<h2>豪宅内容矩阵（首月 5 类栏目，20 条为测试目标）</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>栏目</th><th>占比</th><th>典型问题</th><th>最佳证据</th><th>下一步</th></tr>
+<tr><td>一处一景</td><td>30%（6条）</td><td>为什么这扇窗让人愿意多坐一会儿？</td><td>原声、光线、人物尺度</td><td>收藏或提出审美问题</td></tr>
+<tr><td>户型解剖</td><td>25%（5条）</td><td>面积大是否一定宽敞？</td><td>合法取得的户型图、实测/标注、动线</td><td>索取看房清单</td></tr>
+<tr><td>买前判断</td><td>20%（4条）</td><td>叠墅与独栋分别适合谁？</td><td>同口径比较表、条件与取舍</td><td>留下拟改善需求</td></tr>
+<tr><td>板块观察</td><td>15%（3条）</td><td>传统豪宅片区的生活价值在哪？</td><td>现场走访、公开可溯数据</td><td>进一步了解片区</td></tr>
+<tr><td>一套一评</td><td>10%（2条）</td><td>这套房子值不值得进一步花时间看？</td><td>授权房源、核验状态、优缺点</td><td>经授权的预约入口</td></tr>
+</table></div>
+<p>审美内容解决“想看”；专业内容解决“敢信”；房源内容解决“下一步做什么”。每条至少一个看得见的证据，每一周至少一条真实限制或取舍。没有授权房源时，先拍公开允许拍摄的建筑细节、访谈和自有图示，不编造房源。</p></div>
+
+<h2>标题、封面与视觉</h2>
+<div class="card"><ul>
+<li>视觉：月白、深墨绿、暖灰；自然肤色与建筑色，低饱和保留明暗层级。</li>
+<li>封面只保留一个主视觉、一句主标题、可选栏目小字和一致署名；房子占主视觉约 2/3 作为初始构图。</li>
+<li>9:16 封面主标题原则上 4–9 字，放有背景留白的位置，避开头像入口与底部 UI。</li>
+<li>房源标题：湖畔双拼、庭院独栋、南向大平层（必须确有对应事实）。</li>
+<li>场景标题：窗边的下午、院子的第二种用法、回家前的一段路。</li>
+<li>专业标题：双玄关为什么重要、四开间怎么判断、地下层怎么用。</li>
+<li>板块标题：老城与低密、湖居的取舍、龙城的居住方式。</li>
+<li>字幕一句一个语义单位，优先 5–12 字/行，至多两行；参数卡标来源、日期与单位，区分建筑面积和套内面积。</li>
+<li>不把热点、优惠、绝对性能、财富焦虑作为默认开场。</li>
+</ul></div>
+
+<h2>四种口播母版</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>形式</th><th>时长</th><th>起手</th><th>中间</th><th>收尾</th></tr>
+<tr><td>A 生活美学</td><td>30–45秒</td><td>一个可被镜头证实的瞬间</td><td>画面→感受→居住习惯</td><td>一个低压力问题</td></tr>
+<tr><td>B 房型专业</td><td>45–70秒</td><td>一个被忽略的决策问题</td><td>动线→证据→适合谁→限制</td><td>给判断清单</td></tr>
+<tr><td>C 真实房源评价</td><td>50–80秒</td><td>一条真实优点或让步</td><td>现场证据→核验参数→不适合谁</td><td>询问条件，预约另行确认</td></tr>
+<tr><td>D 板块/观点</td><td>45–90秒</td><td>一个客户真实疑问</td><td>事实→原因→反例→结论</td><td>下一步观察方法</td></tr>
+</table></div>
+<p class="small">普通住宅可套用 A 生活美学母版，但收尾要回到总价/适合谁/待核验，不只抒情。</p></div>
+
+<h2>统一六段式</h2>
+<div class="card"><ol style="margin:6px 0;padding-left:20px">
+<li><b>钩子</b>：0–3秒，直接提出判断或具体细节，不抽象煽情。</li>
+<li><b>场景</b>：用动作让客户代入，例如从庭院回到客厅、从玄关换鞋。</li>
+<li><b>身份</b>：一句回答地点、产品类型及本期要解决的问题，房源已核验后再具体。</li>
+<li><b>论证</b>：最多两三个关键特征，每个配可验证镜头、标注或文件，事实和观点分开。</li>
+<li><b>取舍</b>：主动交代一项真实限制，说明适合的家庭条件；无法确认的不要断言。</li>
+<li><b>收尾</b>：帮助客户做下一步决策；可邀请领取清单、提出问题或走合规预约渠道，不制造虚假紧迫感。</li>
+</ol>
+<p><b>场景越真实越可信。</b>情绪句不超过一至两句。写完删掉无证据形容词，再大声读一遍。不确定的参数不要让AI补齐。</p>
+<p class="small">动词库：走进、转身、停留、打开、坐下、收纳、隔开、回望、维护、通风。</p>
+<p class="small">判断句式：真正要看的，是……／这里的好处是……代价是……／如果家里常常……，你会更在意……／先看这个位置，再看旁边的……／这个特点有用，但仍需结合……现场核对。</p>
+<p class="small warn">避免无依据的“唯一、顶级、零缺点、永久视野、稳赚、绝版、保证入学”，以及假设已发生的成交、业主急售、市场稀缺、买家好评。</p></div>
+
+<h2>50秒通用分镜</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>时间</th><th>景别与动作</th><th>职能</th></tr>
+<tr><td>0–3s</td><td>现场细节或独特入口，中景快速明确问题</td><td>停留</td></tr>
+<tr><td>3–8s</td><td>眼平广角，人物从侧面入场</td><td>建立空间</td></tr>
+<tr><td>8–18s</td><td>连续走一段关键动线，别乱切</td><td>证明关系</td></tr>
+<tr><td>18–28s</td><td>关键局部+授权平面图或现场尺度</td><td>证据</td></tr>
+<tr><td>28–37s</td><td>缺点或限制的真实画面、反视角</td><td>建立可信度</td></tr>
+<tr><td>37–45s</td><td>回到生活场景，停留1–2秒</td><td>留住感受</td></tr>
+<tr><td>45–50s</td><td>人物/清单，给轻下一步</td><td>决策承接</td></tr>
+</table></div>
+<p class="small">正常视角为主，广角仅交代关系；不夸张拉伸、不合成景观。同一重点拍全景/中景/近景各3–5秒。保留门、脚步、水、风等现场声；配乐用合法获准或原创素材。</p></div>
+</section>
+
+<section class="page" id="p-ord">
+<h2>普通住宅内容栏目</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>栏目</th><th>占比建议</th><th>典型问题</th><th>最佳证据</th><th>下一步</th></tr>
+<tr><td>总价与月供账</td><td>25%</td><td>同样的月供，能买到什么？</td><td>测算假设标注、银行口径说明</td><td>索取测算清单</td></tr>
+<tr><td>户型实用解剖</td><td>25%</td><td>小户型怎么住得不挤？</td><td>户型图、实测尺寸、收纳实拍</td><td>留下户型疑问</td></tr>
+<tr><td>通勤与配套实勘</td><td>20%</td><td>地图上的近，通勤真的近吗？</td><td>实测路线与时段记录</td><td>了解片区</td></tr>
+<tr><td>二手房避坑</td><td>15%</td><td>看房先查什么，才不白跑？</td><td>产权/税费核验清单</td><td>领取避坑清单</td></tr>
+<tr><td>板块与小区对比</td><td>15%</td><td>两个小区，差价差在哪？</td><td>同口径对比表、现场走访</td><td>提出对比需求</td></tr>
+</table></div>
+<p class="small">占比为起始建议，按制作能力与咨询反馈调整，不是平台规律。</p></div>
+
+<h2>买普通住宅判断清单（可勾选，保存在本机）</h2>
+<div class="card" id="checklist"></div>
+
+<h2>文案角度：把普通日子写出质感</h2>
+<div class="card"><p><b>原则：</b>豪宅文案看场景与光线，普通住宅借的是观察方法，不是形容词；每个美学判断都要有可拍的证据——光线、动线、收纳、安静、日常动作。</p></div>
+<div class="card"><h3>六个角度</h3><ul>
+<li><b>窗边的光</b>：晨光落在哪张桌子上。示例：「上午的光能落到餐桌上，不用一直开灯。」（须实测才可说）</li>
+<li><b>回家的动线</b>：玄关到厨房的几步路。示例：「进门放下菜，转身就能开火。」</li>
+<li><b>餐桌日常</b>：一家人真正坐下来的位置。示例：「餐桌靠窗，吃饭的时候不用抢光。」</li>
+<li><b>收纳的秩序</b>：东西有地方去，家里才安静。示例：「行李箱、婴儿车，各有各的角落。」</li>
+<li><b>安静的尺度</b>：关上门之后的声音。示例：「关上窗，听不见主干道的声音。」（须现场验证）</li>
+<li><b>社区的日常</b>：楼下散步、买菜、接孩子的路。示例：「下楼买菜、接孩子，是同一条路。」</li>
+</ul></div>
+<div class="card"><h3>场景标题示例（与专业标题并列）</h3>
+<p><span class="tag">早餐桌边的光</span><span class="tag">回家先经过的角落</span><span class="tag">小户型的安静</span><span class="tag">阳台的第二种用法</span><span class="tag">雨天回家的路</span><span class="tag">楼下的傍晚</span><span class="tag">餐桌与晨光</span><span class="tag">关上门的声音</span></p>
+<p class="small">场景标题用于生活美学内容解决“想看”；专业标题（如《二手房看房先查这五项》）用于判断类内容解决“敢信”。同一条内容只选一种入口。</p></div>
+<div class="card"><h3>改写对照：有质感，但真实</h3>
+<div class="tw"><table>
+<tr><th>平铺直叙</th><th>有质感的说法</th><th>为什么成立</th></tr>
+<tr><td>采光好</td><td>上午的光能落到餐桌上，不用一直开灯</td><td>有具体位置与时段，须实测</td></tr>
+<tr><td>户型方正</td><td>家具靠墙放，中间还留得出走动的路</td><td>用动作证明，不靠形容词</td></tr>
+<tr><td>生活便利</td><td>下楼买菜、接孩子，是同一条路</td><td>日常路线可实拍验证</td></tr>
+<tr><td>安静</td><td>关上窗，听不见主干道的声音</td><td>现场可验证，须注明时段</td></tr>
+<tr><td>收纳多</td><td>行李箱和婴儿车，各有各的角落</td><td>具体物品落位，眼见为实</td></tr>
+</table></div>
+<p class="small warn">禁用：普通住宅不借豪宅的“顶级、唯一、圈层、身份象征”话术，不用财富焦虑，不把面积小写成“精致”来掩盖缺点，缺点照说。</p></div>
+
+<h2>普通住宅口播要点</h2>
+<div class="card"><ul>
+<li>先讲总价口径与适合谁，再讲场景；数字以实际核验为准。</li>
+<li>六段式照用：钩子→场景→身份→论证→取舍→收尾。</li>
+<li>美学角度开场可以，收尾必须回到可核验的判断或清单。</li>
+<li>不制造焦虑，不逼单；学区、通勤、税费只讲核验方法。</li>
+</ul></div>
+</section>
+
+<section class="page" id="p-scripts">
+<h2>脚本库</h2>
+<p class="small">以下均为虚构示范，不指向真实在售房源，可直接改写；涉及数字与事实处，发布前须实际核验。</p>
+<div>
+<button class="btn filter on" data-f="all">全部</button>
+<button class="btn ghost filter" data-f="lux">豪宅</button>
+<button class="btn ghost filter" data-f="ord">普通住宅</button>
+</div>
+<div id="script-list"></div>
+</section>
+
+<section class="page" id="p-topics">
+<h2>选题池</h2>
+<p class="small">豪宅 30 个（手册首月池）+ 普通住宅 28 个。状态保存在本机，刷新不丢。</p>
+<div>
+<button class="btn tfilter on" data-f="all">全部</button>
+<button class="btn ghost tfilter" data-f="lux">豪宅</button>
+<button class="btn ghost tfilter" data-f="ord">普通住宅</button>
+</div>
+<div id="topic-list"></div>
+<h2>豪宅四周排班（每周5条，建议序列）</h2>
+<div class="card"><ul>
+<li><b>W1</b> 先建立人物和证据习惯：窗边、四开间、龙城居住、大平层取舍、车库动线。</li>
+<li><b>W2</b> 验证专业内容是否带来深度咨询：庭院、父母房、雨天、物业、真实取舍。</li>
+<li><b>W3</b> 用同口径比较建立信任：湖居、地下层、采光、老豪宅、原始户型。</li>
+<li><b>W4</b> 结合前三周表现重拍优秀切入点，选5个未发主题或做续集；不盲目堆同一房源。</li>
+</ul><p class="small">真实房源类须在授权、核验、可接收咨询流程完整后才发布；没有授权时改成方法论和模拟示意。</p></div>
+</section>
+
+<section class="page" id="p-rules">
+<h2>发布红线（以实际业务为准）</h2>
+<div class="card"><ol style="margin:6px 0;padding-left:20px">
+<li>房源类营销：确保真实有效、经授权、必要证照及主体信息可查；规划或尚未实现的内容明确标注，不把效果图或AI生成场景冒充实景。面积明确建筑面积/套内面积；价格如发布，注明实际口径及有效期限。</li>
+<li>不作升值或回报承诺、不以到具体地点的耗时作为广告中的位置描述、不误导宣传规划配套、不保证学区入学等未由正式规则支持的事项。</li>
+<li>常州本地：2026年12月18日发布的房地产经纪管理通知明确了经营性网络业务主体、账号运营及出镜人员的登记与公示等责任。若属于这类业务，落实相关要求；不能用“整合营销”的名号替代资质判断。</li>
+<li>意向客户信息最小化收集，使用真实身份；房屋拍摄及相关人员、住户、儿童、门牌、车辆等按实际权限处理；不暴露联系方式等隐私，不擅自转交线索。</li>
+<li>版权和声明：引用数据留出处、核对时点；使用第三方素材、音乐、字体、户型图和影像前核验权利。发现无效房源或错误信息，及时撤下或更正。</li>
+</ol></div>
+<h2>普通住宅特别注意</h2>
+<div class="card"><ul>
+<li>不承诺学区入学；学区以官方当年规则核验。</li>
+<li>不以地图直线距离冒充通勤时间；通勤要实测路线与时段。</li>
+<li>二手房源须核验产权、抵押、查封状态与税费口径。</li>
+<li>月供测算标注假设（利率、期限以银行审批为准），不把测算当承诺。</li>
+</ul></div>
+<h2>官方规则参考（核验日期：2026-12-26）</h2>
+<div class="card"><ul>
+<li><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_96c053d40a4f40d083f5c8e423a72012.html">国家市场监督管理总局《房地产广告发布规定》</a></li>
+<li><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html">《中华人民共和国广告法》第二十六条等</a></li>
+<li><a href="https://www.changzhou.gov.cn/gi_news/962179758175432">常州市《关于进一步规范房地产经纪机构及从业人员经营行为的通知》常住建〔2026〕117号</a></li>
+</ul><p class="small">用于运营检查，不替代针对具体业务的法律意见。点击链接将用系统浏览器打开（需联网）。</p></div>
+<h2>发布验收（100分自评，85分以上进入审核）</h2>
+<div class="card"><p>真实性25 · 用户价值20 · 语言15 · 视觉20 · 承接10 · 品牌识别10。</p>
+<p class="small warn">真实房源、商业广告标识、隐私/版权、资质和平台规则未确认，直接暂停——红线不能靠高分抵消。</p></div>
+<p class="small">把“高级感”变成可验证的价值：先选一个熟悉的片区，建立真实可核的素材与事实底稿，连续运营四周，用实际有效咨询、到访、沟通反馈来验证风格。</p>
+</section>
+
+</main>
+<nav id="tabs">
+<button data-p="p-home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>总览</button>
+<button data-p="p-lux"><svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><path d="M5 12h14"/></svg>豪宅</button>
+<button data-p="p-ord"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20v-3h4v3"/></svg>普通住宅</button>
+<button data-p="p-scripts"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>脚本库</button>
+<button data-p="p-topics"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>选题池</button>
+<button data-p="p-rules"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>红线</button>
+</nav>
+<script>
+var SCRIPTS=[
+{line:"lux",col:"一处一景",title:"窗边的下午",dur:"35秒",body:"你可能不会每天精心布置客厅。但有一束光能陪你坐一会儿，日子就会慢下来。先别着急看客厅有多大，看看沙发、窗和餐桌之间的关系。如果这里的光能照进常坐的位置，又不用一直拉着窗帘，窗边就不只是用来拍照的。至于下午会不会晒，我宁愿换个时间再来实地看一次。选房时，你会更在意窗外的景，还是屋里的光？",shot:"窗边广角→手放下茶杯→沙发眼平视角→遮阳实物/窗向标注→人物坐下。",verify:"日照时段、窗向、遮挡、隔热。没实测不说采光结论。"},
+{line:"lux",col:"户型解剖",title:"独栋的回家动线",dur:"55秒",body:"很多人看独栋，第一眼总会被门厅和挑空吸引。我更想先从车库走一遍到厨房的路线。家里带回来几袋东西，孩子换鞋，老人回房，这几条路如果不会互相打扰，面积才真正用到了生活里。再上楼看卧室，要确认上下楼和洗衣、储藏之间是什么关系。当然，多楼层带来的隐私也伴随上下楼成本。家里有老人常住，就不能只凭漂亮的楼梯下决定。选独栋，先把这几条路线画出来，比先看装修更有用。",shot:"授权平面图→入口连续走拍→厨房/玄关连接→楼梯实际视角→平面动线图→回到人物。",verify:"现场用实测与图纸，不虚构车库或电梯配置。"},
+{line:"lux",col:"一套一评",title:"院子的两种生活",dur:"60秒",body:"有些院子适合热闹，有些院子适合安静。关键不在面积数字，而在它和屋内生活的连接。先看客餐厅打开以后，能不能方便地走到户外；再看看坐下来的视角，邻里窗户、出入口会不会影响隐私。还要想一想：雨天、夏天、冬天，这个区域能不能按自己想要的方式使用。维护植物、排水和日常打理也都需要投入。如果你的周末经常是家人聚在一起，这类空间很有研究价值，但要先核实使用和改造条件。你可以拿这份清单去看实房。",shot:"合法拍摄的院内外连续镜头→室内朝外→座椅视线→排水现状→边界图卡→收尾。",verify:"产权/使用/改造限制、边界、面积未确认则不报。"},
+{line:"lux",col:"板块观点",title:"龙城的居住方式",dur:"60秒",body:"说起常州的龙城文化，我更关心它如何影响一处住宅的日常。靠近文化与休闲设施，是一种区位条件；能不能变成居住价值，要看从街道走到家里，安静、私密、步行体验有没有变化。就像售楼处设计，与其摆上醒目的主题装饰，不如研究光从哪里进来，人在哪儿愿意停下来，庭院和门厅怎样让人慢慢放松。一个板块的故事应该回到住宅，而不是停在好看的概念。判断居住价值时，我会把节假日交通、实际噪声、日常配套和物业状态一起去核实。",shot:"获准拍摄的街景→出入口动线示意→门厅/庭院光影→现场行走→人对建筑尺度的关系。",verify:"不要把具体设施、交通、供给数据或规划状态想当然。"},
+{line:"ord",col:"户型实用解剖",title:"小户型先看这三处收纳",dur:"45秒",body:"小户型住得挤不挤，先别看面积数字，先看三处收纳。第一，玄关能不能放下鞋柜和婴儿车，进门不堵路。第二，厨房台面之外，米面油和锅具去哪儿。第三，卧室衣柜打开以后，床边还留不留得下走动的路。这三处顺了，日常就顺了一大半。当然，收纳多不等于户型没缺点，采光和噪音还要换个时段再看。你看房时，会先打开哪一扇柜门？",shot:"玄关实拍→厨房收纳特写→衣柜开合与床边距离→人物走动尺度。",verify:"尺寸以实测为准；不虚构柜体配置；采光/噪音注明时段。"},
+{line:"ord",col:"二手房避坑",title:"二手房看房先查这五项",dur:"55秒",body:"二手房看房，先别急着看装修，先查五项。第一，产权证上的名字和卖房的人对不对得上。第二，有没有抵押、查封，能不能正常过户。第三，税费怎么算、谁承担，写清楚再谈价。第四，水电燃气和物业费有没有欠费。第五，户口能不能迁出、什么时候迁。五项查清，再慢慢看户型和采光。装修可以改，产权问题改不了。你看二手房，最怕踩哪个坑？",shot:"清单图卡→证件核对示意（打码）→室内走拍→收尾清单。",verify:"产权/抵押/查封/税费以官方查询与合同为准；不泄露证件隐私。"},
+{line:"ord",col:"通勤与配套实勘",title:"通勤别只看地图距离",dur:"50秒",body:"地图上看着近，通勤未必近。我看一套房子的通勤，只认三件事：从家门口到站台要走多久，换乘要等多久，高峰时段堵在哪一段。直线距离再短，绕路、等车、堵车加起来，每天多花的都是自己的时间。建议你选一个工作日早高峰，亲自走一遍再下决定。通勤这件事，实测一次，比看十张地图都有用。",shot:"出门计时→步行到站→换乘等待→高峰路段→到达计时。",verify:"注明实测日期与时段；不以地图直线距离冒充通勤时间。"},
+{line:"ord",col:"生活美学",title:"餐桌边的晨光",dur:"35秒",body:"普通住宅的质感，不在装修多贵，在每天坐下来的那个位置。早上把早餐放到餐桌上，光刚好落进来，不用开灯，心情就不一样。看房的时候我会多问一句：这张桌子，一天里有几个小时是亮的？当然，下午会不会晒、夏天热不热，要换个时间再来确认。你家的餐桌，早上是亮的吗？",shot:"餐桌晨光→手放下早餐→窗向标注→人物坐下。",verify:"日照时段与窗向须实测；没实测不说采光结论。"},
+{line:"ord",col:"生活美学",title:"回家的几步路",dur:"45秒",body:"回家的几步路，藏着一套房子的日常。进门先放下手里的菜，鞋有地方换，包有地方挂，转身就能进厨房——这几步顺了，晚上就少很多手忙脚乱。看房时别只站在客厅中间看，要真的从门口走到厨房、走到卧室。动线顺不顺，脚比眼睛更诚实。你回家进门第一件事，通常是把东西放在哪儿？",shot:"开门连续走拍→玄关落位→厨房连接→卧室动线→回到人物。",verify:"以实拍动线为准；不虚构玄关与收纳配置。"}
+];
+var TOPICS_LUX=[
+["一处一景",["窗边的下午","看得见的安静","雨天的庭院","餐桌与晨光","回家前的路","一处安静的角落"]],
+["户型解剖",["四开间怎么判断","车库到厨房","动静分区","父母房放在哪","地下层怎么用","收纳藏在哪里"]],
+["买前判断",["大平层与低密","一楼的利弊","采光与热负荷","院子维护","物业看什么","预算以外的持有负担"]],
+["板块观察",["龙城文化与居住","老豪宅的更新","湖居日常","公共空间与私密","老城道路与步行","不同时段的实勘"]],
+["一套一评",["大面宽的价值","庭院是否好用","一套房适合谁","装修与原始户型","看房的三个疑问","真实的两个取舍"]]
+];
+var TOPICS_ORD=[
+["总价与月供账",["同样的月供能买什么","首付之外还要准备什么","月供测算的假设怎么看","总价差一档差在哪"]],
+["户型实用解剖",["小户型先看这三处收纳","玄关堵不堵看这一步","厨房台面够不够用","卧室放下床之后"]],
+["通勤与配套实勘",["通勤别只看地图距离","早高峰实测一条通勤线","买菜接娃是不是同一条路","楼下配套的真实半径"]],
+["二手房避坑",["二手房看房先查这五项","税费谁承担先说清","户口迁出要确认什么","欠费清单怎么查"]],
+["板块与小区对比",["两个小区差价差在哪","同总价新房与二手怎么选","老小区更新看什么","物业好坏看这三处"]],
+["生活美学",["餐桌边的晨光","回家的几步路","小户型的安静","阳台的第二种用法","雨天回家的路","楼下的傍晚","关上门的声音","早餐桌边的光"]]
+];
+var CHECKS=[
+"总价与首付/月供承受力：测算假设已标注，利率与期限以银行审批为准",
+"通勤实测：工作日高峰亲自走一遍，不看地图直线距离",
+"户型动线与采光：玄关到厨房、卧室收纳、不同时段光线",
+"楼层与噪音：临街面、电梯等待、关上窗后的声音",
+"物业与小区维护：公区状态、停车、垃圾与快递动线",
+"产权与交易税费：产权人、抵押/查封、税费口径已核验（二手）",
+"学区：以官方当年规则核验，不保证入学",
+"交付/房龄与维修：交付状态、房龄、漏水与维修记录"
+];
+function store(k,v){
+ try{
+  if(window.AndroidBridge&&AndroidBridge.getStore){
+   if(v===undefined){
+    var raw=AndroidBridge.getStore(k);
+    if(raw)return JSON.parse(raw);
+    var old=localStorage.getItem(k);
+    if(old){AndroidBridge.setStore(k,old);return JSON.parse(old);}
+    return null;
+   }
+   AndroidBridge.setStore(k,JSON.stringify(v));return v;
+  }
+ }catch(e){}
+ try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var scrollPos={},curPage="p-home";
+function goTab(id){
+ scrollPos[curPage]=window.scrollY;
+ curPage=id;
+ document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.p===id);});
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===id);});
+ window.scrollTo(0,scrollPos[id]||0);
+ if(window.AndroidBridge&&AndroidBridge.setCurrentPage)AndroidBridge.setCurrentPage(id);
+}
+window.goTab=goTab;
+document.getElementById("tabs").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ goTab(b.dataset.p);
+});
+var chkState=store("hz-checks")||{};
+document.getElementById("checklist").innerHTML=CHECKS.map(function(c,i){
+ return '<label class="chk"><input type="checkbox" data-i="'+i+'"'+(chkState[i]?" checked":"")+'><span>'+esc(c)+'</span></label>';
+}).join("")+'<button class="btn ghost" id="chk-clear">清空勾选</button>';
+document.getElementById("checklist").addEventListener("change",function(e){
+ if(e.target.type==="checkbox"){chkState[e.target.dataset.i]=e.target.checked;store("hz-checks",chkState);}
+});
+document.getElementById("chk-clear").onclick=function(){
+ chkState={};store("hz-checks",chkState);
+ document.querySelectorAll("#checklist input").forEach(function(x){x.checked=false;});
+};
+function renderScripts(f){
+ var list=SCRIPTS.filter(function(s){return f==="all"||s.line===f;});
+ if(!list.length){document.getElementById("script-list").innerHTML='<div class="card empty">这一类还没有脚本</div>';return;}
+ document.getElementById("script-list").innerHTML=list.map(function(s,i){
+  return '<div class="card"><span class="tag'+(s.line==="ord"?" warm":"")+'">'+(s.line==="lux"?"豪宅":"普通住宅")+'</span><span class="tag">'+esc(s.col)+'</span><span class="tag warm">虚构示范</span>'
+  +'<h3>《'+esc(s.title)+'》 '+esc(s.dur)+'</h3><div class="script">'+esc(s.body)+'</div>'
+  +'<p class="small"><b>镜头：</b>'+esc(s.shot)+'</p><p class="small"><b>待核验：</b>'+esc(s.verify)+'</p>'
+  +'<button class="btn copy" data-i="'+SCRIPTS.indexOf(s)+'">复制口播稿</button></div>';
+ }).join("");
+}
+renderScripts("all");
+document.querySelectorAll(".filter").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll(".filter").forEach(function(x){x.classList.toggle("on",x===b);x.classList.toggle("ghost",x!==b);});
+ renderScripts(b.dataset.f);
+};});
+document.getElementById("script-list").addEventListener("click",function(e){
+ var b=e.target.closest(".copy");if(!b)return;
+ var t=SCRIPTS[+b.dataset.i].body;
+ if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(t);}
+ else if(navigator.clipboard){navigator.clipboard.writeText(t);}
+ b.textContent="已复制 ✓";setTimeout(function(){b.textContent="复制口播稿";},1500);
+});
+var topicState=store("hz-topics")||{};
+function renderTopics(f){
+ var html="";
+ function group(line,groups){
+  groups.forEach(function(g){
+   html+='<div class="card"><h3>'+(line==="lux"?"豪宅":"普通住宅")+' · '+esc(g[0])+'</h3>';
+   g[1].forEach(function(t){
+    var key=line+"|"+g[0]+"|"+t, st=topicState[key]||"待选";
+    html+='<div class="topic"><span>'+esc(t)+'</span><select data-k="'+esc(key)+'">'
+     +["待选","已排","已拍","已发"].map(function(o){return '<option'+(o===st?" selected":"")+'>'+o+'</option>';}).join("")
+     +'</select></div>';
+   });
+   html+='</div>';
+  });
+ }
+ if(f==="all"||f==="lux")group("lux",TOPICS_LUX);
+ if(f==="all"||f==="ord")group("ord",TOPICS_ORD);
+ document.getElementById("topic-list").innerHTML=html;
+}
+renderTopics("all");
+document.querySelectorAll(".tfilter").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll(".tfilter").forEach(function(x){x.classList.toggle("on",x===b);x.classList.toggle("ghost",x!==b);});
+ renderTopics(b.dataset.f);
+};});
+document.getElementById("topic-list").addEventListener("change",function(e){
+ if(e.target.tagName==="SELECT"){topicState[e.target.dataset.k]=e.target.value;store("hz-topics",topicState);}
+});
+
+function refreshUpdateInfo(){
+ var info=null;
+ try{if(window.AndroidBridge&&AndroidBridge.getUpdateInfo)info=JSON.parse(AndroidBridge.getUpdateInfo());}catch(e){}
+ if(info){
+  document.getElementById("ver-pill").textContent="豪宅 + 普通住宅双线 · 内容版本 "+info.contentVersionName;
+  document.getElementById("upd-ver").textContent="内容版本 "+info.contentVersionName+"（应用 v"+info.appVersion+"）";
+  document.getElementById("upd-last").textContent="上次检查："+info.lastCheck+(info.lastResult?" · "+info.lastResult:"");
+ }else{
+  document.getElementById("ver-pill").textContent="豪宅 + 普通住宅双线 · 内容版本 2026.12.26-2";
+  document.getElementById("upd-ver").textContent="内容版本 2026.12.26-2";
+ }
+}
+window.onUpdateResult=function(r){
+ document.getElementById("upd-last").textContent=r;
+ var b=document.getElementById("upd-btn");b.textContent="检查更新";b.disabled=false;
+ setTimeout(refreshUpdateInfo,600);
+};
+document.getElementById("upd-btn").onclick=function(){
+ if(window.AndroidBridge&&AndroidBridge.checkUpdate){
+  this.textContent="检查中…";this.disabled=true;
+  AndroidBridge.checkUpdate();
+  var b=this;setTimeout(function(){b.textContent="检查更新";b.disabled=false;},20000);
+ }else{
+  document.getElementById("upd-last").textContent="浏览器预览模式下无法联网更新，请在应用内检查";
+ }
+};
+refreshUpdateInfo();
+</script>
+</body>
+</html>
